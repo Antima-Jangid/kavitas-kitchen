@@ -1,0 +1,233 @@
+/* ─── Products Page ─────────────────────────────────────────────────────────── */
+.products-page__header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  padding: 60px 0 40px;
+  text-align: center;
+  color: white;
+  margin-bottom: 0;
+}
+
+.products-page__header h1 {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.products-page__header p {
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 28px;
+}
+
+.products-search {
+  display: flex;
+  gap: 0;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.products-search__input {
+  border-radius: 50px 0 0 50px !important;
+  border-right: none !important;
+  background: white !important;
+}
+
+.products-search__btn {
+  border-radius: 0 50px 50px 0 !important;
+  padding: 12px 24px !important;
+  white-space: nowrap;
+}
+
+/* ─── Layout ────────────────────────────────────────────────────────────────── */
+.products-page__body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  padding-top: 40px;
+  padding-bottom: 80px;
+  align-items: start;
+}
+
+/* ─── Sidebar ───────────────────────────────────────────────────────────────── */
+.products-sidebar {
+  position: sticky;
+  top: 90px;
+}
+
+.products-sidebar__section {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.products-sidebar__section h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  font-family: var(--font-body);
+}
+
+.products-sidebar__cats {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.products-sidebar__cat-btn {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: none;
+  background: none;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.products-sidebar__cat-btn:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.products-sidebar__cat-btn.active {
+  background: rgba(192,57,43,0.08);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ─── Products Main Area ─────────────────────────────────────────────────────── */
+.products-main { min-width: 0; }
+
+.products-active-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.products-count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0;
+}
+
+.products-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.products-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(192,57,43,0.08);
+  color: var(--primary);
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.products-tag button {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* ─── Pagination ────────────────────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.pagination__btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+.pagination__btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pagination__btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .products-page__body {
+    grid-template-columns: 1fr;
+  }
+
+  .products-sidebar {
+    position: static;
+  }
+
+  .products-sidebar__section {
+    padding: 16px;
+  }
+
+  .products-sidebar__cats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .products-sidebar__cat-btn {
+    width: auto;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+  }
+
+  .products-sidebar__cat-btn.active {
+    border-color: var(--primary);
+  }
+}
+
+@media (max-width: 480px) {
+  .products-search {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .products-search__input {
+    border-radius: 50px !important;
+    border-right: 2px solid var(--border) !important;
+  }
+
+  .products-search__btn {
+    border-radius: 50px !important;
+  }
+}

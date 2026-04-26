@@ -1,0 +1,83 @@
+.profile-page { padding: 48px 0 80px; }
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.profile-sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.profile-avatar {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--border);
+  text-align: center;
+  margin-bottom: 16px;
+}
+.avatar-circle {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+.profile-avatar h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.profile-avatar p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+
+.profile-nav {
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.profile-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-body);
+}
+.profile-nav-item:last-child { border-bottom: none; }
+.profile-nav-item:hover { background: var(--bg); color: var(--primary); }
+.admin-link { color: var(--primary); }
+.logout { color: #e74c3c; }
+
+.profile-main .od-section { margin-bottom: 0; }
+.profile-main h3 { margin-bottom: 24px; }
+.profile-main h4 { font-size: 0.95rem; color: var(--text); }
+
+.addr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.addr-full { grid-column: 1 / -1; }
+
+@media (max-width: 768px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-sidebar { position: static; }
+  .addr-grid { grid-template-columns: 1fr; }
+  .addr-full { grid-column: 1; }
+}
